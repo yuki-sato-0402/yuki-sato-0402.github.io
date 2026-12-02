@@ -142,8 +142,8 @@ const otherProjects = [
     download: "https://github.com/yuki-sato-0402/RNBO_Real-time_Constant-Q_Filterbank/releases/tag/v1.0.0",
     image: "https://github.com/user-attachments/assets/50fd372b-4811-49fc-be41-fe5e8bf1d8b8",
     format: "VST3 / AU / Standalone",
-    summary: "ピアノ全88鍵（A0〜C8）に対応したConstant-QフィルタバンクをMax Msp(RNBO) gen~で実装。低域から高域まで音楽的に自然な解像度でエネルギーを検出。基音と倍音を分離する対策も仕掛けているものの、ポリフォニック検出においては各ピッチの基音と倍音を正確に識別するのが難しく、現在も精度向上を追求している課題作です。",
-    summary_en: "Implemented a Constant-Q filterbank covering all 88 piano keys (A0–C8) in Max/MSP (RNBO) gen~. Analyzes spectral energy with log-spaced, musically intuitive resolution. While baseline harmonic separation is implemented, precisely isolating fundamentals from overlapping overtones in polyphonic material remains a challenging ongoing research topic."
+    summary: "ピアノ全88鍵（A0〜C8）に対応したConstant-QフィルタバンクをMax Msp(RNBO) gen~で実装。低域から高域まで一定の解像度でエネルギーを検出。基音と倍音を分離する対策も仕掛けているものの、ポリフォニック検出においては各ピッチの基音と倍音を正確に識別するのが難しく、現在も精度向上を追求している課題作です。",
+    summary_en: "Implemented a Constant-Q filterbank covering all 88 piano keys (A0–C8) in Max/MSP (RNBO) gen~. Analyzes spectral energy with constant log-spaced resolution from low to high registers. While baseline harmonic separation is implemented, precisely isolating fundamentals from overlapping overtones in polyphonic material remains a challenging ongoing research topic."
   },
   {
     id: "juce-pico-bridge",
@@ -169,8 +169,8 @@ const otherProjects = [
     download: "https://github.com/yuki-sato-0402/RNBO_FourierSeriesExpansionSynthesizer/releases/tag/v1.0.1",
     image: "https://github.com/user-attachments/assets/d86b4108-d3ca-4d50-aa24-77cbcaf8cde5",
     format: "VST3 / AU / Standalone",
-    summary: "矩形波・三角波・ノコギリ波のフーリエ級数展開に基づき、合成に用いる正弦波の項数を連続可変。正負の半波でパラメータを独立制御し、独自の非対称波形と倍音を創出。本アルゴリズムについてはコミュニティ「AMCJ」にて発表実績あり（<a href=\"https://x.com/AMCJ_Official/status/1888469252614836224?a=fku0hJoolHORYI1qfXs&s=20\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: var(--accent-warm, #8c7355); text-decoration: underline; font-weight: 500;\">発表ポスト</a>）。",
-    summary_en: "Synthesizes square, triangle, and sawtooth waves based on their mathematical Fourier series expansions with continuously variable harmonic terms. Supports independent control of positive and negative half-cycles for asymmetric timbre creation. The underlying algorithm was presented at the AMCJ community (<a href=\"https://x.com/AMCJ_Official/status/1888469252614836224?a=fku0hJoolHORYI1qfXs&s=20\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: var(--accent-warm, #8c7355); text-decoration: underline; font-weight: 500;\">event post</a>)."
+    summary: "矩形波・三角波・ノコギリ波のフーリエ級数展開に基づき、合成に用いる正弦波の項数を連続可変。個別のサイン波の振幅を直接制御できるためフィルターが不要で、折り返しノイズも発生しない。正負の半波でパラメータを独立制御し、独自の非対称波形と倍音を創出。本アルゴリズムについてはコミュニティ「AMCJ」にて発表実績あり（<a href=\"https://x.com/AMCJ_Official/status/1888469252614836224?a=fku0hJoolHORYI1qfXs&s=20\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: var(--accent-warm, #8c7355); text-decoration: underline; font-weight: 500;\">発表ポスト</a>）。",
+    summary_en: "Synthesizes square, triangle, and sawtooth waves based on their mathematical Fourier series expansions with continuously variable harmonic terms. Because the amplitude of each individual sine wave is directly controlled, no filter is required and aliasing noise is completely avoided. Supports independent control of positive and negative half-cycles for asymmetric timbre creation. The underlying algorithm was presented at the AMCJ community (<a href=\"https://x.com/AMCJ_Official/status/1888469252614836224?a=fku0hJoolHORYI1qfXs&s=20\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: var(--accent-warm, #8c7355); text-decoration: underline; font-weight: 500;\">event post</a>)."
   },
   {
     id: "juce-metric-tap",
@@ -211,8 +211,8 @@ const otherProjects = [
     download: "https://github.com/yuki-sato-0402/RNBO_AsymmetricOverdrive/releases/tag/v1.0.1",
     image: "https://github.com/user-attachments/assets/d727217b-1541-4b56-9b4c-9379fdf80ad6",
     format: "VST3 / AU / Standalone",
-    summary: "tanh~/atan~による非対称クリッピング、閾値超過成分を折り返すWavefolding、信号の上昇下降に応じたフィードバック係数の動的変化を組み込んだ有機的サチュレーション。",
-    summary_en: "Features asymmetric soft-clipping via tanh~/atan~, threshold wavefolding, and dynamic feedback coefficient alteration based on signal slope direction for organic, analog-like saturation."
+    summary: "tanh~/atan~によるクリッピングに対し正負で個別のスレッショルドを設定することで非対称な歪みと偶数倍音を生成。さらに閾値超過成分を折り返すWavefolding、信号の上昇下降に応じたフィードバック係数の動的変化を組み込んだ有機的サチュレーション。",
+    summary_en: "Applies separate positive and negative thresholds to tanh~/atan~ soft-clipping to introduce asymmetry and even harmonics, combined with threshold wavefolding and dynamic feedback coefficient alteration based on signal slope direction for organic, analog-like saturation."
   },
   {
     id: "juce-ringmod-sidechain",
