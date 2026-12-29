@@ -246,78 +246,6 @@ body {
   color: var(--text-dim);
 }
 
-/* Recruiter Highlights Card - Clean Note Style */
-.recruiter-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 36px 40px;
-  margin: 0 auto 60px;
-  max-width: 960px;
-  box-shadow: var(--shadow-sm);
-  text-align: left;
-}
-
-.recruiter-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 28px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.recruiter-badge {
-  background: var(--bg-secondary);
-  color: var(--text-muted);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 3px 10px;
-  border-radius: var(--radius-sm);
-}
-
-.recruiter-title {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--text-main);
-  letter-spacing: 0.02em;
-}
-
-.recruiter-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 28px;
-}
-
-.recruiter-item {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.recruiter-item h4 {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-main);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  line-height: 1.4;
-}
-
-.recruiter-item h4 svg {
-  color: var(--text-muted);
-  flex-shrink: 0;
-}
-
-.recruiter-item p {
-  font-size: 0.86rem;
-  color: var(--text-body);
-  line-height: 1.8;
-}
-
 /* Filter Section - Label Tag Style */
 .filter-section {
   margin-bottom: 50px;
@@ -1175,14 +1103,8 @@ body {
   .nav-github-btn {
     padding: 7px 10px;
   }
-  .recruiter-grid {
-    grid-template-columns: 1fr;
-  }
   .other-grid {
     grid-template-columns: 1fr;
-  }
-  .recruiter-card {
-    padding: 24px 20px;
   }
   .contact-links {
     flex-direction: column;

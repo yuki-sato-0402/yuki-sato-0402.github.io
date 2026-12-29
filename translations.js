@@ -17,15 +17,6 @@ const translations = {
     hero_meta_stack: "JUCE(C++) / Max Msp(RNBO) / Python",
     hero_meta_projects: "17 Audio Projects (VST3 / AU / HW)",
 
-    recruiter_badge: "Recruiter's Guide",
-    recruiter_title: "私が作れるもの・技術的強み",
-    recruiter_1_title: "Max/MSP(gen~) → C++ プラグイン開発",
-    recruiter_1_desc: "Max/MSP (gen~) 環境を用いてDSPアルゴリズムの開発・音響デザインを行い、それをC++エクスポート（RNBO）してプラグイン化するというのが基本的な開発の流れです。通常のJUCEのみでの開発と異なり、Max/gen~ではバックグラウンドでコードが即座にコンパイルされ、オーディオ再生を止めることなく一瞬で音の変化に反映されるため、試行錯誤やデバッグ・開発のイテレーションを極めて高速に回すことができます。",
-    recruiter_2_title: "数理モデルの着想 &amp; 音楽的直感",
-    recruiter_2_desc: "数式やアルゴリズムの原理レベルから深く思考し、それを独自のアイデアとして具体的なシステムや音響機能へ応用することを常に目的として創作を行っています。また、音楽を専門的に学んできたバックグラウンドがあるため、単なる工学的な実装にとどまらず、楽器演奏者としての直感的な音の心地よさや音楽的必然性に対する感覚にも確固たる自信を持っています。",
-    recruiter_3_title: "音響合成・解析への機械学習の応用",
-    recruiter_3_desc: "従来のDSP処理だけでは音響表現や解析に限界がある場面において、機械学習を取り入れることで従来の枠を超えた表現力や高精度な解析を実現できると考えています。従来のルールベース処理との最大の違いは、入力に対して出力が非線形（予測不可能）である点です。この創発的な挙動は、芸術的・音楽的な表現を開拓する上で非常に大きな魅力を感じています。",
-
     filter_label: "Filter by Technology",
     filter_all: "All Projects",
     filter_featured: "⭐️ Featured",
@@ -122,15 +113,6 @@ const translations = {
     hero_meta_location: "Japan",
     hero_meta_stack: "JUCE(C++) / Max Msp(RNBO) / Python",
     hero_meta_projects: "17 Audio Projects (VST3 / AU / HW)",
-
-    recruiter_badge: "Recruiter's Guide",
-    recruiter_title: "What I Build &amp; Technical Strengths",
-    recruiter_1_title: "Max/MSP(gen~) → C++ Plugin Development",
-    recruiter_1_desc: "My primary workflow involves prototyping and designing DSP algorithms within Max/MSP (gen~), followed by exporting them to C++ via RNBO to build production-ready plugins. Unlike developing exclusively in JUCE, gen~ compiles code instantaneously in the background and applies changes to the audio stream without interruption. This enables exceptionally rapid acoustic experimentation, debugging, and development iterations.",
-    recruiter_2_title: "Mathematical Inspiration &amp; Musical Intuition",
-    recruiter_2_desc: "I approach my creative work with the constant aim of deeply exploring mathematical principles and algorithms, translating them into original ideas for practical sound design and software systems. Furthermore, with a formal background in music composition, I bring more than just engineering execution—I have deep intuition for acoustic pleasantness, musical necessity, and the natural feel of a playable instrument.",
-    recruiter_3_title: "Applying Machine Learning to Sound Synthesis &amp; Analysis",
-    recruiter_3_desc: "While conventional DSP has inherent limits in certain areas of acoustic expression and analysis, introducing machine learning opens up new possibilities with richer expressiveness and higher precision. The defining difference from rule-based processing lies in its emergent, non-linear output in response to input. I find this unpredictability immensely compelling for exploring new avenues of artistic and musical expression.",
 
     filter_label: "Filter by Technology",
     filter_all: "All Projects",
