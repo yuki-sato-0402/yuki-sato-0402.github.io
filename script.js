@@ -8,7 +8,10 @@ document.addEventListener("DOMContentLoaded", () => {
   setupLanguageSwitcher();
   setupFilters();
   setupModal();
+  setupMobileMenu();
+  setupSectionNavigation();
   setLanguage(currentLang);
+  updateActiveSectionNav();
 });
 
 // Setup Language Switcher
@@ -48,6 +51,10 @@ function setLanguage(lang) {
   renderFeaturedProjects(currentFilter);
   renderOtherProjects(currentFilter);
   renderCounts();
+
+  // Sync mobile h2 menu labels with current language
+  renderMobileMenu();
+  updateActiveSectionNav();
 }
 
 function applyTranslations() {
@@ -507,4 +514,175 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
+}
+
+// Mobile Hamburger Menu (auto-populated from h2 headings) & Section Navigation
+function renderMobileMenu() {
+  const listEl = document.getElementById("mobile-menu-list");
+  if (!listEl) return;
+
+  const sections = Array.from(document.querySelectorAll("section[id]"))
+    .map(section => {
+      const heading = section.querySelector("h2");
+      return heading ? { id: section.id, title: heading.textContent.trim() } : null;
+    })
+    .filter(Boolean);
+
+  listEl.innerHTML = sections
+    .map((sec, idx) => {
+      const num = String(idx + 1).padStart(2, "0");
+      return `
+        <li>
+          <a href="#${escapeHtml(sec.id)}" class="mobile-menu-link" data-section-id="${escapeHtml(sec.id)}">
+            <span class="mobile-menu-link-main">
+              <span class="mobile-menu-index">${num}</span>
+              <span class="mobile-menu-title">${escapeHtml(sec.title)}</span>
+            </span>
+            <span class="mobile-menu-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      `;
+    })
+    .join("");
+
+  listEl.querySelectorAll(".mobile-menu-link").forEach(link => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const targetId = link.getAttribute("data-section-id");
+      closeMobileMenu();
+      jumpToSection(targetId);
+    });
+  });
+}
+
+function openMobileMenu() {
+  const btn = document.getElementById("mobile-menu-btn");
+  const drawer = document.getElementById("mobile-menu-drawer");
+  const backdrop = document.getElementById("mobile-menu-backdrop");
+  if (!btn || !drawer || !backdrop) return;
+
+  btn.classList.add("is-open");
+  btn.setAttribute("aria-expanded", "true");
+  btn.setAttribute("aria-label", "Close menu");
+  drawer.classList.add("is-open");
+  drawer.setAttribute("aria-hidden", "false");
+  backdrop.classList.add("is-open");
+  backdrop.setAttribute("aria-hidden", "false");
+  updateActiveSectionNav();
+}
+
+function closeMobileMenu() {
+  const btn = document.getElementById("mobile-menu-btn");
+  const drawer = document.getElementById("mobile-menu-drawer");
+  const backdrop = document.getElementById("mobile-menu-backdrop");
+  if (!btn || !drawer || !backdrop) return;
+
+  btn.classList.remove("is-open");
+  btn.setAttribute("aria-expanded", "false");
+  btn.setAttribute("aria-label", "Open menu");
+  drawer.classList.remove("is-open");
+  drawer.setAttribute("aria-hidden", "true");
+  backdrop.classList.remove("is-open");
+  backdrop.setAttribute("aria-hidden", "true");
+}
+
+function setupMobileMenu() {
+  const btn = document.getElementById("mobile-menu-btn");
+  const backdrop = document.getElementById("mobile-menu-backdrop");
+  if (!btn || !backdrop) return;
+
+  btn.addEventListener("click", () => {
+    if (btn.classList.contains("is-open")) {
+      closeMobileMenu();
+    } else {
+      openMobileMenu();
+    }
+  });
+
+  backdrop.addEventListener("click", closeMobileMenu);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && btn.classList.contains("is-open")) {
+      closeMobileMenu();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 768 && btn.classList.contains("is-open")) {
+      closeMobileMenu();
+    }
+  });
+}
+
+function jumpToSection(sectionId) {
+  if (!sectionId) return;
+
+  // Ensure All Works is visible if currently filtered to Featured only
+  if (sectionId === "other-projects-section" && currentFilter === "featured") {
+    const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+    if (allBtn) {
+      allBtn.click();
+    } else {
+      applyFilter("all");
+    }
+  }
+
+  const target = document.getElementById(sectionId);
+  if (target) {
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function setupSectionNavigation() {
+  // Handle PC header nav links with the same filter-aware jump behavior
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(link => {
+    link.addEventListener("click", (e) => {
+      const targetId = link.getAttribute("href").slice(1);
+      if (targetId) {
+        e.preventDefault();
+        jumpToSection(targetId);
+      }
+    });
+  });
+
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        updateActiveSectionNav();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+}
+
+function updateActiveSectionNav() {
+  const sections = Array.from(document.querySelectorAll("section[id]"))
+    .filter(sec => sec.querySelector("h2") && sec.style.display !== "none");
+  if (sections.length === 0) return;
+
+  let activeId = "";
+  const scrollPos = window.scrollY + 140;
+  const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+
+  if (nearBottom) {
+    activeId = sections[sections.length - 1].id;
+  } else {
+    for (const sec of sections) {
+      if (sec.offsetTop <= scrollPos) {
+        activeId = sec.id;
+      }
+    }
+  }
+
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(link => {
+    const id = link.getAttribute("href").slice(1);
+    link.classList.toggle("active", id === activeId);
+  });
+
+  document.querySelectorAll(".mobile-menu-link").forEach(link => {
+    const id = link.getAttribute("data-section-id");
+    link.classList.toggle("active", id === activeId);
+  });
 }
